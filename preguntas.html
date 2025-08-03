@@ -1,0 +1,328 @@
+<!-- PARTE 1: HTML ESTRUCTURAL -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluación Gritos de Tacna</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #3bc6dfff;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+      -webkit-background-clip: text;
+      color: transparent;
+      font-size: 2.5em;
+    }
+    #instrucciones, #preguntas, #resultados {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(17, 124, 31, 0.2);
+      margin-top: 20px;
+    }
+    .pregunta {
+      margin-bottom: 15px;
+    }
+    .pregunta h3 {
+      margin: 10px 0;
+    }
+    .pregunta label {
+      display: block;
+      margin-left: 20px;
+    }
+    #temporizador {
+      text-align: center;
+      font-size: 1.5em;
+      margin-top: 10px;
+    }
+    .oculto {
+      display: none;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      margin: 10px auto;
+      display: block;
+      border: none;
+      border-radius: 5px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .respuesta-correcta {
+      color: green;
+      font-weight: bold;
+    }
+    .respuesta-incorrecta {
+      color: red;
+    }
+    .bloqueado {
+      pointer-events: none;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+  <h1>Evaluación: Gritos de Libertad de Tacna</h1>
+
+  <div id="instrucciones">
+    <p><strong>Instrucciones:</strong> Tendrás <strong>9 minutos</strong> para responder las 15 preguntas. Una vez que inicies el cuestionario, no podrás modificar tus respuestas después de enviar. Al finalizar, verás tu puntaje y una retroalimentación. ¡Mucho éxito!</p>
+    <div id="temporizador">Tiempo: 09:00</div>
+    <button onclick="iniciarCuestionario()">Iniciar</button>
+  </div>
+
+  <form id="cuestionario" class="oculto"></form>
+  <div id="resultados" class="oculto"></div>
+
+  <script>
+    let tiempoRestante = 540;
+    let temporizador;
+    let enviado = false;
+
+    const preguntas = [
+      {
+        texto: "1. ¿En qué año ocurrió el Primer Grito de Libertad en Tacna?",
+        name: "p1",
+        opciones: {
+          a: "1810",
+          b: "1811",
+          c: "1821",
+          d: "1809"
+        },
+        correcta: "b"
+      },
+      {
+        texto: "2. ¿Quién lideró el Primer Grito de Libertad en Tacna?",
+        name: "p2",
+        opciones: {
+          a: "Simón Bolívar",
+          b: "Francisco Antonio de Zela",
+          c: "José de San Martín",
+          d: "Antonio José de Sucre"
+        },
+        correcta: "b"
+      },
+      {
+        texto: "3. ¿Qué objetivo tenía el Primer Grito de Libertad?",
+        name: "p3",
+        opciones: {
+          a: "Fundar una universidad",
+          b: "Proclamar la independencia de Tacna del dominio español",
+          c: "Hacer una protesta contra impuestos",
+          d: "Organizar elecciones"
+        },
+        correcta: "b"
+      },
+      {
+        texto: "4. ¿Qué fecha se conmemora como el Segundo Grito de Libertad en Tacna?",
+        name: "p4",
+        opciones: {
+          a: "20 de junio de 1821",
+          b: "28 de julio de 1821",
+          c: "26 de mayo de 1821",
+          d: "3 de octubre de 1820"
+        },
+        correcta: "c"
+      },
+      {
+        texto: "5. ¿Qué prócer participó en el Segundo Grito de Libertad?",
+        name: "p5",
+        opciones: {
+          a: "Ramón Castilla",
+          b: "José Gálvez",
+          c: "José de San Martín",
+          d: "Túpac Amaru II"
+        },
+        correcta: "c"
+      },
+      {
+        texto: "6. ¿Qué documento fue proclamado en el Segundo Grito de Libertad?",
+        name: "p6",
+        opciones: {
+          a: "Constitución de Tacna",
+          b: "Declaración de Independencia",
+          c: "Manifiesto de Lima",
+          d: "Acta de Zela"
+        },
+        correcta: "b"
+      },
+      {
+        texto: "7. ¿Qué papel tuvo la población de Tacna en ambos gritos?",
+        name: "p7",
+        opciones: {
+          a: "No participó",
+          b: "Solo observó",
+          c: "Fue protagonista con apoyo activo",
+          d: "Fueron obligados"
+        },
+        correcta: "c"
+      },
+      {
+        texto: "8. ¿Qué consecuencia inmediata tuvo el Primer Grito?",
+        name: "p8",
+        opciones: {
+          a: "Éxito total",
+          b: "Fracaso militar pero ejemplo inspirador",
+          c: "Nada relevante",
+          d: "Inicio de la guerra del Pacífico"
+        },
+        correcta: "b"
+      },
+      {
+        texto: "9. ¿Qué valores demostraron los protagonistas?",
+        name: "p9",
+        opciones: {
+          a: "Obediencia y resignación",
+          b: "Temor y dependencia",
+          c: "Valentía y patriotismo",
+          d: "Sometimiento"
+        },
+        correcta: "c"
+      },
+      {
+        texto: "10. ¿Qué motivó a Francisco Antonio de Zela a rebelarse?",
+        name: "p10",
+        opciones: {
+          a: "Ambición personal",
+          b: "Intereses económicos",
+          c: "Lucha por la libertad y justicia",
+          d: "Orden del virrey"
+        },
+        correcta: "c"
+      },
+      {
+        texto: "11. ¿Qué significa el Primer Grito para la historia del Perú?",
+        name: "p11",
+        opciones: {
+          a: "Un acto aislado sin trascendencia",
+          b: "El inicio del proceso independentista",
+          c: "Una batalla extranjera",
+          d: "Un error militar"
+        },
+        correcta: "b"
+      },
+      {
+        texto: "12. ¿Cómo fue la reacción española ante el Primer Grito?",
+        name: "p12",
+        opciones: {
+          a: "Lo ignoraron",
+          b: "Celebraron el acto",
+          c: "Reprimieron duramente a los rebeldes",
+          d: "Apoyaron la causa"
+        },
+        correcta: "c"
+      },
+      {
+        texto: "13. ¿Qué relación tiene el Segundo Grito con la llegada de San Martín?",
+        name: "p13",
+        opciones: {
+          a: "Ninguna",
+          b: "San Martín estaba en Chile",
+          c: "San Martín encabezó la proclamación",
+          d: "Fue posterior a la independencia"
+        },
+        correcta: "c"
+      },
+      {
+        texto: "14. ¿Qué valores actuales se reflejan en estos hechos?",
+        name: "p14",
+        opciones: {
+          a: "Injusticia y miedo",
+          b: "Conformismo y pasividad",
+          c: "Patriotismo y resistencia",
+          d: "Ambición y traición"
+        },
+        correcta: "c"
+      },
+      {
+        texto: "15. ¿Qué enseñanza nos dejan los gritos de libertad de Tacna?",
+        name: "p15",
+        opciones: {
+          a: "La indiferencia ante el abuso",
+          b: "El valor de la lucha por la libertad",
+          c: "Evitar participar en conflictos",
+          d: "Obedecer al poder sin cuestionar"
+        },
+        correcta: "b"
+      }
+    ];
+
+    function iniciarCuestionario() {
+      document.getElementById("instrucciones").classList.add("oculto");
+      const form = document.getElementById("cuestionario");
+      preguntas.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "pregunta";
+        div.innerHTML = `<h3>${p.texto}</h3>` +
+          Object.entries(p.opciones).map(([key, val]) => `<label><input type="radio" name="${p.name}" value="${key}"> ${key}) ${val}</label>`).join('');
+        form.appendChild(div);
+      });
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "Finalizar";
+      btn.onclick = finalizarCuestionario;
+      form.appendChild(btn);
+      form.classList.remove("oculto");
+      temporizador = setInterval(actualizarTemporizador, 1000);
+    }
+
+    function actualizarTemporizador() {
+      if (tiempoRestante <= 0) {
+        finalizarCuestionario();
+        return;
+      }
+      let minutos = Math.floor(tiempoRestante / 60);
+      let segundos = tiempoRestante % 60;
+      document.getElementById("temporizador").textContent = `Tiempo: ${String(minutos).padStart(2,'0')}:${String(segundos).padStart(2,'0')}`;
+      tiempoRestante--;
+    }
+
+    function finalizarCuestionario() {
+      if (enviado) return;
+      enviado = true;
+      clearInterval(temporizador);
+      document.getElementById("cuestionario").classList.add("bloqueado");
+      let puntaje = 0;
+      let resultadoHTML = "<h2>Resultados</h2><ul>";
+
+      preguntas.forEach((p, index) => {
+        const seleccion = document.querySelector(`input[name='${p.name}']:checked`);
+        if (seleccion) {
+          if (seleccion.value === p.correcta) {
+            puntaje++;
+            resultadoHTML += `<li><strong>Pregunta ${index + 1}:</strong> <span class='respuesta-correcta'>Correcta</span></li>`;
+          } else {
+            resultadoHTML += `<li><strong>Pregunta ${index + 1}:</strong> <span class='respuesta-incorrecta'>Incorrecta</span> (Correcta: ${p.correcta.toUpperCase()})</li>`;
+          }
+        } else {
+          resultadoHTML += `<li><strong>Pregunta ${index + 1}:</strong> <span class='respuesta-incorrecta'>No respondida</span> (Correcta: ${p.correcta.toUpperCase()})</li>`;
+        }
+      });
+
+      resultadoHTML += `</ul><h3>Tu puntaje: ${puntaje}/${preguntas.length}</h3>`;
+      if (puntaje <= 5) {
+        resultadoHTML += `<p style='color:red;'>Nivel: Bajo. Revisa la información y vuelve a intentarlo.</p>`;
+      } else if (puntaje <= 10) {
+        resultadoHTML += `<p style='color:orange;'>Nivel: Medio. ¡Sigue reforzando tus conocimientos!</p>`;
+      } else {
+        resultadoHTML += `<p style='color:green;'>Nivel: Alto. ¡Excelente trabajo!</p>`;
+      }
+
+      document.getElementById("resultados").classList.remove("oculto");
+      document.getElementById("resultados").innerHTML = resultadoHTML;
+    }
+  </script>
+</body>
+</html>

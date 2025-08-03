@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gritos de Tacna – Web Interactiva</title>
+  <style>
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #23691cff;
+    }
+    section {
+      padding: 30px;
+      background: white;
+      margin: 20px auto;
+      max-width: 1000px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px #ccc;
+    }
+    h2 {
+      color: #0daa5cff;
+      margin-bottom: 15px;
+    }
+    p {
+      line-height: 1.6;
+    }
+    img {
+      display: block;
+      max-width: 100%;
+      margin: 10px auto;
+      border-radius: 8px;
+    }
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    iframe {
+      width: 100%;
+      max-width: 100%;
+      height: 300px;
+      margin: 10px 0;
+      border-radius: 8px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #1031c4ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .quiz {
+      display: none;
+      background: #089432ff;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <section id="primer">
+    <h2>1. Primer Grito de Tacna (20 de junio de 1811)</h2>
+    <p>El 20 de junio de 1811, Francisco Antonio de Zela encabezó en Tacna el <strong>primer grito libertario</strong> del Perú. Inspirado por los movimientos independentistas de América, Zela asaltó los cuarteles militares locales para proclamar la separación del dominio español. Aunque fue sofocado rápidamente, marcó el primer acto de rebelión real en el Virreinato del Perú continental.</p>
+    <p>Zela fue capturado días después, juzgado en Lima y exiliado a Panamá, donde falleció en 1819. Su gesto audaz se considera el inicio del sentimiento patriota en el sur peruano.</p>
+    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgvMWI8Rw2-hPBowah32yGizdktmdX6lszXaCSaAEnXS5kHqZutRHs26Lyff9Opdx6VQWLVvgw1xAii93wa4uLK6CLuTcmk2X5CUiRRNKQdVWUKja9jFp8uePeqS6SYb5Db2eAzYv1lbyI/s1600/Francisco+de+Zela.jpg" alt="Francisco Antonio de Zela">
+  </section>
+  <section id="segundo">
+    <h2>2. Segundo Grito de Tacna (26 de mayo de 1854)</h2>
+    <p>El 26 de mayo de 1854, Tacna revivió su espíritu libertario con un <strong>segundo grito</strong>. En esta ocasión, ciudadanos locales reclamaron mejoras cívicas y reafirmaron los ideales de Zela. Aunque no buscaban la independencia inmediata, sí exigían más autonomía y derechos locales, en un contexto de reformas liberales en el Perú republicano.</p>
+    <p>Este episodio simbolizó la continuidad de la lucha por la justicia y la identidad tacneña.</p>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTifJoGR6vf5DKWYFCu_PODvvkijoHzuzPbSQ&s" alt="Segundo grito de Tacna">
+  </section>
+
+<section id="linea-tiempo">
+  <h2 class="titulo-arcoiris">3. Línea de Tiempo de los Gritos de Libertad</h2>
+
+  <!-- Hecho 1 -->
+  <div class="evento">
+    <div class="tarjeta" onclick="this.classList.toggle('girada')">
+      <div class="cara frente"></div>
+      <div class="cara trasera">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTirTz_HDHrzMBd38NFZ_CJ7TZWmLLIwfJKEw&s" alt="Primer hecho">
+      </div>
+    </div>
+    <details>
+      <summary><strong class="titulo-arcoiris">Grito de Tacna (20 de junio de 1811)</strong></summary>
+      <p>
+        El primer Grito de Libertad de Tacna se produjo el 20 de junio de 1811. Fue una rebelión organizada por los hermanos Paillardelli, quienes movilizaron a la población local contra el dominio español.
+        Esta revuelta se inspiró en los ideales libertarios difundidos por la rebelión de Túpac Amaru II y la coyuntura favorable generada por la campaña de las Provincias del Río de la Plata. 
+        Aunque fue sofocada rápidamente por las fuerzas realistas, dejó una huella en la conciencia libertaria de la región.
+      </p>
+    </details>
+  </div>
+
+  <!-- Hecho 2 -->
+  <div class="evento">
+    <div class="tarjeta" onclick="this.classList.toggle('girada')">
+      <div class="cara frente"></div>
+      <div class="cara trasera">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIOOQCwpywBxmEBGzOlk_b7QfJWgFEUv7tSg&s" alt="Segundo hecho">
+      </div>
+    </div>
+    <details>
+      <summary><strong class="titulo-arcoiris">Segundo Grito de Libertad (3 de octubre de 1813)</strong></summary>
+      <p>
+        Esta nueva insurrección, ocurrida dos años después, fue liderada por Enrique Paillardelli y Benito Lazo.
+        A diferencia del primer intento, esta vez se logró mayor articulación entre los pueblos cercanos, aunque tampoco se consolidó militarmente. 
+        Fue una expresión firme del espíritu emancipador de Tacna, que continuó enfrentándose a la opresión colonial incluso en condiciones adversas.
+        Este evento demostró que Tacna no estaba dispuesta a olvidar su aspiración de independencia.
+      </p>
+    </details>
+  </div>
+
+  <!-- Hecho 3 -->
+  <div class="evento">
+    <div class="tarjeta" onclick="this.classList.toggle('girada')">
+      <div class="cara frente"></div>
+      <div class="cara trasera">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS37PdL-0l4cGGIfyJzhaRSWXG-rR6EXLvKkg&s" alt="Tercer hecho">
+      </div>
+    </div>
+    <details>
+      <summary><strong class="titulo-arcoiris">Legado de los Gritos de Tacna</strong></summary>
+      <p>
+        Los movimientos de 1811 y 1813 marcaron el inicio de una serie de manifestaciones independentistas en el sur peruano.
+        El sacrificio de los patriotas tacneños inspiró posteriores levantamientos y nutrió el sentimiento nacionalista que culminaría con la independencia del Perú en 1821.
+        Tacna, desde entonces, fue reconocida como una ciudad heroica, cuna de mártires y símbolo de lucha por la libertad.
+      </p>
+    </details>
+  </div>
+
+  <!-- Enlace al archivo de afiches -->
+  <div style="margin-top: 40px;">
+    <a href="afiches.html" class="link-trip">Haz clic aquí para ingresar y ver el Tríptico de Afiches</a>
+  </div>
+</section>
+
+
+<style>
+  .titulo-arcoiris {
+    font-family: 'Arial Black', sans-serif;
+    background-image: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+    -webkit-background-clip: text;
+    color: transparent;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+
+  .titulo-arcoiris:hover {
+    transform: scale(1.05);
+  }
+
+  .contenido-oculto {
+    display: none;
+    margin-bottom: 20px;
+  }
+
+  .evento {
+    margin-bottom: 40px;
+  }
+
+  .tarjeta {
+    width: 300px;
+    height: 200px;
+    perspective: 1000px;
+    margin-top: 15px;
+  }
+
+  .tarjeta .cara {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .tarjeta .frente {
+    background-color: #24e6ecff;
+  }
+
+  .tarjeta .atras img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .tarjeta {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s;
+  }
+
+  .tarjeta.girar {
+    transform: rotateY(180deg);
+  }
+
+  .tarjeta .atras {
+    transform: rotateY(180deg);
+  }
+</style>
+
+<script>
+  function toggleTexto(titulo) {
+    const texto = titulo.nextElementSibling;
+    texto.style.display = texto.style.display === 'block' ? 'none' : 'block';
+  }
+</script>
+
+
+<!-- SECCIÓN: MAPA -->
+<section style="padding: 30px; text-align: center; background: #f5f5f5;">
+  <h2 class="titulo-arcoiris">Mapa de los Gritos de Tacna</h2>
+
+  <div>
+    <img src="https://spmedia.s3.amazonaws.com/wp-content/uploads/2009/08/tacna1.jpg" alt="Mapa histórico de los Gritos de Tacna" style="max-width: 90%; height: auto; border: 5px solid #4CAF50; border-radius: 10px;">
+
+  </div>
+
+  <button onclick="mostrarTextoMapa()" style="margin-top: 20px; padding: 10px 20px; font-weight: bold; background-color: #4CAF50; color: white; border: none; border-radius: 5px;">Mostrar explicación</button>
+
+  <div id="texto-mapa" style="display: none; margin-top: 20px; font-size: 1.1em; line-height: 1.6; max-width: 800px; margin-left: auto; margin-right: auto; background-color: #e8ffe8; padding: 20px; border-radius: 10px; border: 1px solid #ccc;">
+    <p>El mapa histórico de Tacna muestra los principales escenarios donde ocurrieron los dos Gritos de Libertad. Estos movimientos marcaron el inicio del sentimiento patriótico en la región. Podemos ver señaladas las ubicaciones de la Plaza de Armas, el campanario de la iglesia, y otros puntos estratégicos donde se pronunciaron los discursos independentistas en 1811 y 1813.</p>
+    <p>Este mapa es una representación simbólica que permite a los estudiantes identificar visualmente los lugares claves en la historia regional y reflexionar sobre la lucha por la libertad en el sur del Perú. Además, nos ayuda a comprender cómo la geografía de Tacna influyó en los hechos históricos.</p>
+  </div>
+</section>
+
+<!-- CSS para título arcoíris -->
+<style>
+  .titulo-arcoiris {
+    font-size: 2.5em;
+    font-weight: bold;
+    background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 1px 1px 2px rgba(44, 212, 22, 0.2);
+    margin-bottom: 20px;
+  }
+</style>
+
+<!-- JS para mostrar el texto -->
+<script>
+  function mostrarTextoMapa() {
+    var texto = document.getElementById("texto-mapa");
+    if (texto.style.display === "none") {
+      texto.style.display = "block";
+    } else {
+      texto.style.display = "none";
+    }
+  }
+</script>
+
+
+<section id="videos">
+  <h2 class="titulo-arcoiris">5. Videos Explicativos de los Gritos</h2>
+
+  <div class="video-card">
+    <iframe src="https://www.youtube.com/embed/i_xbEHdS9M0" title="Las dos Revueltas de Tacna"></iframe>
+    <p>Este documental “Las dos rebeliones de Tacna” presenta una mirada detallada sobre los movimientos de 1811 y 1813, mostrando cómo esos acontecimientos influyeron en la independencia del Perú.</p>
+  </div>
+
+  <div class="video-card">
+    <iframe src="https://www.youtube.com/embed/5dokkqr6q14" title="La segunda insurrección de Tacna"></iframe>
+    <p>Un video específico sobre el Segundo Grito de Libertad en Tacna (1813), narrando sus protagonistas, contexto social y su legado en el movimiento independentista.</p>
+  </div>
+  <!-- Enlace para acceder a las preguntas-->
+  <div style="margin-top: 40px;">
+    <a href="preguntas.html" class="link-trip">Haz clic aquí para ingresar y ver las preguntas </a>
+  </div>
+</section>
+          
